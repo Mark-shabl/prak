@@ -1,0 +1,206 @@
+{"doc_id": "R0001", "cls": "moc:Lemma", "quote": "Lemma 1. The cube Bn can be partitioned into 2n parts that are 3-codes", "number": "1"}
+{"doc_id": "R0001", "cls": "moc:Lemma", "quote": "Lemma 2. Let F ⊂2X. If the elements of X are uniformly covered by sets", "number": "2"}
+{"doc_id": "R0001", "cls": "moc:Theorem", "quote": "Theorem 2. rk∨Un ≤nO(1)(3/2)n.", "number": "2"}
+{"doc_id": "R0001", "cls": "moc:Lemma", "quote": "Лемма 1. Куб Bn можно разбить на 2n штук 3-кодов.", "number": "1"}
+{"doc_id": "R0001", "cls": "moc:Lemma", "quote": "Лемма 2. Пусть F ⊂2X. Если элементы X равномерно накрываются множества", "number": "2"}
+{"doc_id": "R0001", "cls": "moc:Theorem", "quote": "Теорема 2. rk∨Un ≤nO(1)(3/2)n.", "number": "2"}
+{"doc_id": "R0001", "pred": "moc:hasAssumption", "subj": "st-0002", "obj": "asm-0001"}
+{"doc_id": "R0001", "pred": "moc:hasCondition", "subj": "st-0002", "obj": "cnd-0001"}
+{"doc_id": "R0001", "pred": "moc:hasConclusion", "subj": "st-0002", "obj": "ccl-0001"}
+{"doc_id": "R0001", "pred": "moc:hasAssumption", "subj": "st-0005", "obj": "asm-0002"}
+{"doc_id": "R0001", "pred": "moc:hasCondition", "subj": "st-0005", "obj": "cnd-0002"}
+{"doc_id": "R0001", "pred": "moc:hasConclusion", "subj": "st-0005", "obj": "ccl-0002"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Lemma 1.  Let G∈ΓN(X), C is the smallest convex set", "number": "1"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Lemma 2.  Let G∈ΓN(X), then H, constructed by rule (1) is a grounded c", "number": "2"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Lemma 3.  Let G∈ΓN(X). The convex hull ℎ of the convexity H, construct", "number": "3"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Lemma 4. Let G∈ΓN(X) . The convexity H, constructed by rule (1), is N-", "number": "4"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Lemma 5.  To every convexity G∈EC one can assign a unique convexity H∈", "number": "5"}
+{"doc_id": "R0002", "cls": "moc:Proposition", "quote": "Proposition. The total number of N -ary convex structures is expressed"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Лемма 1.  Пусть G∈ΓN(X), C — наименьшее выпуклое множество", "number": "1"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Лемма 2.  Пусть G∈ΓN(X), тогда H, построенное по правилу (1), является", "number": "2"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Лемма 3.  Пусть G∈ΓN(X) . Выпуклая оболочка ℎ выпуклости H , построенн", "number": "3"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Лемма 4. Пусть G∈ΓN(X). Выпуклость H, построенная по правилу (1), явля", "number": "4"}
+{"doc_id": "R0002", "cls": "moc:Lemma", "quote": "Лемма 5.  Каждой выпуклости G∈EC можно поставить в соответствие единст", "number": "5"}
+{"doc_id": "R0002", "cls": "moc:Proposition", "quote": "Предложение. Общее число N -арных выпуклых структур выражается через б"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0001", "obj": "asm-0001"}
+{"doc_id": "R0002", "pred": "moc:hasConclusion", "subj": "st-0001", "obj": "ccl-0001"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0002", "obj": "asm-0002"}
+{"doc_id": "R0002", "pred": "moc:hasConclusion", "subj": "st-0002", "obj": "ccl-0002"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0003", "obj": "asm-0003"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0004", "obj": "asm-0004"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0007", "obj": "asm-0005"}
+{"doc_id": "R0002", "pred": "moc:hasConclusion", "subj": "st-0007", "obj": "ccl-0003"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0008", "obj": "asm-0006"}
+{"doc_id": "R0002", "pred": "moc:hasConclusion", "subj": "st-0008", "obj": "ccl-0004"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0009", "obj": "asm-0007"}
+{"doc_id": "R0002", "pred": "moc:hasAssumption", "subj": "st-0010", "obj": "asm-0008"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Theorem 2.1. P-entropy of the action Φ is zero, and P-entropy of the a", "number": "2.1"}
+{"doc_id": "R0003", "cls": "moc:Lemma", "quote": "Lemma 2.2. Let the partition ν be subordinate to a finite sum of shift", "number": "2.2"}
+{"doc_id": "R0003", "cls": "moc:Lemma", "quote": "Lemma 2.3. hj(Φ, ξ) = (2/3)j ln 2.", "number": "2.3"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Theorem 3.1. A generic mixing Zn-action and its inverse are disjoint.", "number": "3.1"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Theorem 3.2. For a generic mixing automorphism T of a probability spac", "number": "3.2"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Theorem 3.3. Let a be an endomorphism of the group Zn. If there exists", "number": "3.3"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Theorem 4.1. For our sequence P = {Pj}, there is typically a set of mi", "number": "4.1"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Теорема 2.1. P-энтропия действия Φ нулевая, а P-энтропия действия Φ∗вп", "number": "2.1"}
+{"doc_id": "R0003", "cls": "moc:Lemma", "quote": "Лемма 2.2. Пусть разбиение ν подчинено конечной сумме сдвигов разбиени", "number": "2.2"}
+{"doc_id": "R0003", "cls": "moc:Lemma", "quote": "Лемма 2.3. hj(Φ, ξ) = (2/3)j ln 2.", "number": "2.3"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Теорема 3.1. Типичное перемешивающее Zn-действие и его обратное дизъюн", "number": "3.1"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Теорема 3.2. Для типичного перемешивающего автоморфизма T вероятностно", "number": "3.2"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Теорема 3.3. Пусть a – эндоморфизм группы Zn. Если найдется перемешива", "number": "3.3"}
+{"doc_id": "R0003", "cls": "moc:Theorem", "quote": "Теорема 4.1. Для нашей последовательности P = {Pj} типично множество п", "number": "4.1"}
+{"doc_id": "R0003", "pred": "moc:hasAssumption", "subj": "st-0002", "obj": "asm-0001"}
+{"doc_id": "R0003", "pred": "moc:hasAssumption", "subj": "st-0006", "obj": "asm-0002"}
+{"doc_id": "R0003", "pred": "moc:hasCondition", "subj": "st-0006", "obj": "cnd-0001"}
+{"doc_id": "R0003", "pred": "moc:hasConclusion", "subj": "st-0006", "obj": "ccl-0001"}
+{"doc_id": "R0003", "pred": "moc:hasAssumption", "subj": "st-0009", "obj": "asm-0003"}
+{"doc_id": "R0003", "pred": "moc:hasConclusion", "subj": "st-0009", "obj": "ccl-0002"}
+{"doc_id": "R0003", "pred": "moc:hasAssumption", "subj": "st-0013", "obj": "asm-0004"}
+{"doc_id": "R0003", "pred": "moc:hasCondition", "subj": "st-0013", "obj": "cnd-0002"}
+{"doc_id": "R0003", "pred": "moc:hasConclusion", "subj": "st-0013", "obj": "ccl-0003"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Theorem 1. Let ν be a normalized measure on Rd that is absolutely cont", "number": "1"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Theorem 2. If some convolution power ν∗n of a normalized Borel measure", "number": "2"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Theorem 3. Let νj be a sequence of normalized Borel measures on a loca", "number": "3"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Theorem 4. Let the normalized measure ν be absolutely continuous with", "number": "4"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Theorem 5. Let Sj be a sequence of spheres of dimension d in the space", "number": "5"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Теорема 1. Пусть ν – нормированная мера на Rd, абсолютно непрерывная о", "number": "1"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Теорема 2. Если некоторая сверточная степень ν∗n нормированной борелев", "number": "2"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Теорема 3. Пусть νj – последовательность нормированных борелевских мер", "number": "3"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Теорема 4. Пусть нормированная мера ν абсолютна непрерывна относительн", "number": "4"}
+{"doc_id": "R0004", "cls": "moc:Theorem", "quote": "Теорема 5. Пусть Sj последовательность сфер размерности d в пространст", "number": "5"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0001", "obj": "asm-0001"}
+{"doc_id": "R0004", "pred": "moc:hasCondition", "subj": "st-0002", "obj": "cnd-0001"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0002", "obj": "ccl-0001"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0003", "obj": "asm-0002"}
+{"doc_id": "R0004", "pred": "moc:hasCondition", "subj": "st-0003", "obj": "cnd-0002"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0003", "obj": "ccl-0002"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0004", "obj": "asm-0003"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0004", "obj": "ccl-0003"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0005", "obj": "asm-0004"}
+{"doc_id": "R0004", "pred": "moc:hasCondition", "subj": "st-0005", "obj": "cnd-0003"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0005", "obj": "ccl-0004"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0006", "obj": "asm-0005"}
+{"doc_id": "R0004", "pred": "moc:hasCondition", "subj": "st-0007", "obj": "cnd-0004"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0007", "obj": "ccl-0005"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0008", "obj": "asm-0006"}
+{"doc_id": "R0004", "pred": "moc:hasCondition", "subj": "st-0008", "obj": "cnd-0005"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0008", "obj": "ccl-0006"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0009", "obj": "asm-0007"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0009", "obj": "ccl-0007"}
+{"doc_id": "R0004", "pred": "moc:hasAssumption", "subj": "st-0010", "obj": "asm-0008"}
+{"doc_id": "R0004", "pred": "moc:hasCondition", "subj": "st-0010", "obj": "cnd-0006"}
+{"doc_id": "R0004", "pred": "moc:hasConclusion", "subj": "st-0010", "obj": "ccl-0008"}
+{"doc_id": "R0005", "cls": "moc:Theorem", "quote": "Теорема 1. Предположим, что система (1) принадлежит классу K(p0) с мно", "number": "1"}
+{"doc_id": "R0005", "cls": "moc:Lemma", "quote": "Лемма 1. Пусть A(t) — такая n× nматрица класса C1([a, b]), что", "number": "1"}
+{"doc_id": "R0005", "cls": "moc:Theorem", "quote": "Теорема 2. Предположим, что система (1) принадлежит классу ℋ(p0) с мно", "number": "2"}
+{"doc_id": "R0005", "cls": "moc:Lemma", "quote": "Лемма 2. Пусть A(t) — матрица класса C1([a, b]) размера n× l, l≤n. Обо", "number": "2"}
+{"doc_id": "R0005", "cls": "moc:Lemma", "quote": "Лемма 3. Пусть выполнены условия леммы 2. Пусть r(t) — непрерывная фун", "number": "3"}
+{"doc_id": "R0005", "pred": "moc:hasAssumption", "subj": "st-0001", "obj": "asm-0001"}
+{"doc_id": "R0005", "pred": "moc:hasConclusion", "subj": "st-0001", "obj": "ccl-0001"}
+{"doc_id": "R0005", "pred": "moc:hasAssumption", "subj": "st-0002", "obj": "asm-0002"}
+{"doc_id": "R0005", "pred": "moc:hasCondition", "subj": "st-0002", "obj": "cnd-0001"}
+{"doc_id": "R0005", "pred": "moc:hasConclusion", "subj": "st-0002", "obj": "ccl-0002"}
+{"doc_id": "R0005", "pred": "moc:hasAssumption", "subj": "st-0003", "obj": "asm-0003"}
+{"doc_id": "R0005", "pred": "moc:hasConclusion", "subj": "st-0003", "obj": "ccl-0003"}
+{"doc_id": "R0005", "pred": "moc:hasAssumption", "subj": "st-0004", "obj": "asm-0004"}
+{"doc_id": "R0005", "pred": "moc:hasCondition", "subj": "st-0004", "obj": "cnd-0002"}
+{"doc_id": "R0005", "pred": "moc:hasConclusion", "subj": "st-0004", "obj": "ccl-0004"}
+{"doc_id": "R0005", "pred": "moc:hasAssumption", "subj": "st-0005", "obj": "asm-0005"}
+{"doc_id": "R0006", "cls": "moc:Proposition", "quote": "Предложение 1. Пусть θ ∈(−π ющая сопряженная точка есть (x, y, z) = . Диффеом", "number": "1"}
+{"doc_id": "R0006", "cls": "moc:Proposition", "quote": "Предложение 2. (1) Exp(N) ⊂D. (2) Отображение Exp : N →D есть диффеоморфизм.", "number": "2"}
+{"doc_id": "R0006", "cls": "moc:Theorem", "quote": "Теорема 1. Пусть θ ∈[−π (1) Если θ = 0, то траектория q(t), t ∈[0, t1], оптимал", "number": "1"}
+{"doc_id": "R0006", "cls": "moc:Theorem", "quote": "Теорема 2. (1) Для всех θ ∈[−π conj(θ, φ) = tcut(θ, φ) = 2πε | sin θ|. t1 (2", "number": "2"}
+{"doc_id": "R0006", "cls": "moc:Proposition", "quote": "Предложение 3. (1) Расстояние d является гладким в точке q ∈M тогда и только то", "number": "3"}
+{"doc_id": "R0006", "cls": "moc:Corollary", "quote": "Следствие 1. ri = 2πε. θ ∈[−π/2, π/2], φ ∈R/(2πZ)}. Сходимость при ε →0 В это", "number": "1"}
+{"doc_id": "R0006", "cls": "moc:Proposition", "quote": "Предложение 4. Пусть θ ∈(−π lim ε→0 Expε(θ, φ, t) = Exp0(c, ψ, t)|c=c(θ), ψ=ψ(", "number": "4"}
+{"doc_id": "R0006", "cls": "moc:Proposition", "quote": "Предложение 5. (1) Если 0 ⩽ε1 < ε2, то Cutε1 ⊃Cutε2. (2) Для любого q ∈M lim", "number": "5"}
+{"doc_id": "R0006", "cls": "moc:Proposition", "quote": "Предложение 6. Параметризация (20) сферы Sε(r) сходится к параметризац", "number": "6"}
+{"doc_id": "R0006", "cls": "moc:Proposition", "quote": "Предложение 7. Для любого r > 0 семейство сфер Sε(r) полунепрерывно сн", "number": "7"}
+{"doc_id": "R0006", "pred": "moc:hasAssumption", "subj": "st-0001", "obj": "asm-0001"}
+{"doc_id": "R0006", "pred": "moc:hasAssumption", "subj": "st-0003", "obj": "asm-0002"}
+{"doc_id": "R0006", "pred": "moc:hasCondition", "subj": "st-0003", "obj": "cnd-0001"}
+{"doc_id": "R0006", "pred": "moc:hasConclusion", "subj": "st-0003", "obj": "ccl-0001"}
+{"doc_id": "R0006", "pred": "moc:hasCondition", "subj": "st-0005", "obj": "cnd-0002"}
+{"doc_id": "R0006", "pred": "moc:hasConclusion", "subj": "st-0005", "obj": "ccl-0002"}
+{"doc_id": "R0006", "pred": "moc:hasAssumption", "subj": "st-0007", "obj": "asm-0003"}
+{"doc_id": "R0006", "pred": "moc:hasCondition", "subj": "st-0008", "obj": "cnd-0003"}
+{"doc_id": "R0006", "pred": "moc:hasConclusion", "subj": "st-0008", "obj": "ccl-0003"}
+{"doc_id": "R0007", "cls": "moc:Theorem", "quote": "Теорема 1. Пусть ряд (1) формально удовлетворяет уравнению (2), выполн", "number": "1"}
+{"doc_id": "R0007", "cls": "moc:Lemma", "quote": "Лемма 1. Пусть F(x, y0, y1, . . . , yn) — голоморфная функция в окрест", "number": "1"}
+{"doc_id": "R0007", "cls": "moc:Lemma", "quote": "Лемма 2. В условиях теоремы 1 найдется такой номер m ∈N, что уравнение", "number": "2"}
+{"doc_id": "R0007", "cls": "moc:Lemma", "quote": "Лемма 3. В лемме 2 ряды Bj(t) xµj + . . . ∈D◦ и aq(t, x) ∈D◦ принадлежат кольц", "number": "3"}
+{"doc_id": "R0007", "cls": "moc:Theorem", "quote": "Теорема 2. Пусть ряд φ (1) удовлетворяет уравнению (2) и условию теоре", "number": "2"}
+{"doc_id": "R0007", "cls": "moc:Lemma", "quote": "Лемма 4. Каждый многочлен cm(t) в формальном решении (16) уравнения (1", "number": "4"}
+{"doc_id": "R0007", "cls": "moc:Lemma", "quote": "Лемма 5. Пусть l ∈Zκ + \\ {0} такой, что Re ⟨l, r⟩⩾(j −ℓ)s, j > ℓ. Тогда, если", "number": "5"}
+{"doc_id": "R0007", "cls": "moc:Lemma", "quote": "Лемма 6. Для произвольных η1, η2 ∈H0 произведение η1 · η2 ∈H0, при это", "number": "6"}
+{"doc_id": "R0007", "cls": "moc:Lemma", "quote": "Лемма 7. Пусть F(t, x, u) — полином по t и голоморфная по переменным x", "number": "7"}
+{"doc_id": "R0007", "cls": "moc:Theorem", "quote": "Теорема (о неявном отображении для банаховых пространств4, см., наприм"}
+{"doc_id": "R0007", "pred": "moc:hasAssumption", "subj": "st-0001", "obj": "asm-0001"}
+{"doc_id": "R0007", "pred": "moc:hasConclusion", "subj": "st-0001", "obj": "ccl-0001"}
+{"doc_id": "R0007", "pred": "moc:hasAssumption", "subj": "st-0002", "obj": "asm-0002"}
+{"doc_id": "R0007", "pred": "moc:hasConclusion", "subj": "st-0002", "obj": "ccl-0002"}
+{"doc_id": "R0007", "pred": "moc:hasAssumption", "subj": "st-0005", "obj": "asm-0003"}
+{"doc_id": "R0007", "pred": "moc:hasConclusion", "subj": "st-0005", "obj": "ccl-0003"}
+{"doc_id": "R0007", "pred": "moc:hasAssumption", "subj": "st-0007", "obj": "asm-0004"}
+{"doc_id": "R0007", "pred": "moc:hasCondition", "subj": "st-0007", "obj": "cnd-0001"}
+{"doc_id": "R0007", "pred": "moc:hasConclusion", "subj": "st-0007", "obj": "ccl-0004"}
+{"doc_id": "R0007", "pred": "moc:hasAssumption", "subj": "st-0009", "obj": "asm-0005"}
+{"doc_id": "R0007", "pred": "moc:hasConclusion", "subj": "st-0009", "obj": "ccl-0005"}
+{"doc_id": "R0007", "pred": "moc:hasAssumption", "subj": "st-0010", "obj": "asm-0006"}
+{"doc_id": "R0007", "pred": "moc:hasConclusion", "subj": "st-0010", "obj": "ccl-0006"}
+{"doc_id": "R0008", "cls": "moc:Theorem", "quote": "Теорема 1. Если S – апериодический автоморфизм, класс Rec(S) содержит", "number": "1"}
+{"doc_id": "R0008", "cls": "moc:Lemma", "quote": "Лемма 1. Для апериодического автоморфизма S класс когомологичности кос", "number": "1"}
+{"doc_id": "R0008", "cls": "moc:Lemma", "quote": "Лемма 2. Рекуррентнтные коциклы образуют Gδ-множество.", "number": "2"}
+{"doc_id": "R0008", "cls": "moc:Lemma", "quote": "Лемма 3. Класс Rec(S) плотен в Ext(S).", "number": "3"}
+{"doc_id": "R0008", "cls": "moc:Theorem", "quote": "Теорема 2. Для апериодического", "number": "2"}
+{"doc_id": "R0009", "cls": "moc:Theorem", "quote": "Теорема KL [KlLu21]. Пусть группа G действует на множестве U и F −G-ин", "number": "KL"}
+{"doc_id": "R0009", "cls": "moc:Corollary", "quote": "Следствие KL [KlLu21]. Пусть Γ — граф и K — конечный граф. Тогда если в графе Γ", "number": "KL"}
+{"doc_id": "R0009", "cls": "moc:Theorem", "quote": "Теорема 1.1. Пусть группа G действует на множестве U и F −G-инвариантн", "number": "1.1"}
+{"doc_id": "R0009", "cls": "moc:Corollary", "quote": "Следствие 1.2. Пусть группа G действует на множестве U и F", "number": "1.2"}
+{"doc_id": "R0009", "cls": "moc:Claim", "quote": "Утверждение 2.1. Пусть Γ – граф, а K – конечный граф, и для них выполн", "number": "2.1"}
+{"doc_id": "R0009", "cls": "moc:Theorem", "quote": "Теорема 2.2. Пусть Γ – связный граф, K – конечный связный граф, имеющий висячую", "number": "2.2"}
+{"doc_id": "R0009", "cls": "moc:Lemma", "quote": "Лемма 2.3. (о плотных окрестностях). Не существует непустого графа Γ,", "number": "2.3"}
+{"doc_id": "R0009", "cls": "moc:Theorem", "quote": "Теорема о симметризации систем весовых представителей [KlT25]. Пусть г"}
+{"doc_id": "R0009", "cls": "moc:Claim", "quote": "Утверждение 2.4. Единственный вершинно-транзитивный связный граф Γ со", "number": "2.4"}
+{"doc_id": "R0009", "cls": "moc:Lemma", "quote": "Лемма 2.5. [T22]. Пусть между некоторыми (конечными) орбитами A и B ес", "number": "2.5"}
+{"doc_id": "R0009", "cls": "moc:Theorem", "quote": "Теорема 2.6. Для n ⩾3 не существует связного графа Γ такого, что выпол", "number": "2.6"}
+{"doc_id": "R0009", "cls": "moc:Corollary", "quote": "Следствие 2.7. Для n ⩾3 граф srn не является дорогим в классе связных графов.", "number": "2.7"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0001", "obj": "asm-0001"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0001", "obj": "ccl-0001"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0002", "obj": "asm-0002"}
+{"doc_id": "R0009", "pred": "moc:hasCondition", "subj": "st-0002", "obj": "cnd-0001"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0002", "obj": "ccl-0002"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0003", "obj": "asm-0003"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0003", "obj": "ccl-0003"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0004", "obj": "asm-0004"}
+{"doc_id": "R0009", "pred": "moc:hasCondition", "subj": "st-0004", "obj": "cnd-0002"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0004", "obj": "ccl-0004"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0005", "obj": "asm-0005"}
+{"doc_id": "R0009", "pred": "moc:hasCondition", "subj": "st-0005", "obj": "cnd-0003"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0005", "obj": "ccl-0005"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0006", "obj": "asm-0006"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0006", "obj": "ccl-0006"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0008", "obj": "asm-0007"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0008", "obj": "ccl-0007"}
+{"doc_id": "R0009", "pred": "moc:hasAssumption", "subj": "st-0010", "obj": "asm-0008"}
+{"doc_id": "R0009", "pred": "moc:hasConclusion", "subj": "st-0010", "obj": "ccl-0008"}
+{"doc_id": "R0010", "cls": "moc:Theorem", "quote": "Теорема 1.1 ( [24]). Пусть |a|̸ = q−1", "number": "1.1"}
+{"doc_id": "R0010", "cls": "moc:Lemma", "quote": "Лемма 3.1. Если y ∈W 1 j=2 2 (Γm) является решением вариационной задачи (2.2),", "number": "3.1"}
+{"doc_id": "R0010", "cls": "moc:Lemma", "quote": "Лемма 3.2. Если y ∈W 1 2 (Γm) удовлетворяет условиям (2.2), (2.5), (2.6) и (3.1", "number": "3.2"}
+{"doc_id": "R0010", "cls": "moc:Theorem", "quote": "Теорема 3.1. Функция y ∈W 1 2 (Γm) является решением вариационной задачи (2.2),", "number": "3.1"}
+{"doc_id": "R0010", "cls": "moc:Lemma", "quote": "Лемма 4.1. Существуют C0 и C1 такие, что", "number": "4.1"}
+{"doc_id": "R0010", "cls": "moc:Lemma", "quote": "Лемма 4.2. Пусть |a1|̸ = q−1 2 и |a2| + · · · + |am| > 0. Тогда существует C2 >", "number": "4.2"}
+{"doc_id": "R0010", "cls": "moc:Lemma", "quote": "Лемма 4.3. Пусть |a1|̸ = q−1 2 (eΓm), то и ∥w(s)∥W 1 2 (eΓm) →0 при s →∞. 2 и", "number": "4.3"}
+{"doc_id": "R0010", "cls": "moc:Theorem", "quote": "Теорема 4.1. Пусть |a1|̸ = q−1", "number": "4.1"}
+{"doc_id": "R0010", "pred": "moc:hasAssumption", "subj": "st-0001", "obj": "asm-0001"}
+{"doc_id": "R0010", "pred": "moc:hasConclusion", "subj": "st-0001", "obj": "ccl-0001"}
+{"doc_id": "R0010", "pred": "moc:hasCondition", "subj": "st-0002", "obj": "cnd-0001"}
+{"doc_id": "R0010", "pred": "moc:hasConclusion", "subj": "st-0002", "obj": "ccl-0002"}
+{"doc_id": "R0010", "pred": "moc:hasCondition", "subj": "st-0003", "obj": "cnd-0002"}
+{"doc_id": "R0010", "pred": "moc:hasConclusion", "subj": "st-0003", "obj": "ccl-0003"}
+{"doc_id": "R0010", "pred": "moc:hasConclusion", "subj": "st-0004", "obj": "ccl-0004"}
+{"doc_id": "R0010", "pred": "moc:hasAssumption", "subj": "st-0006", "obj": "asm-0002"}
+{"doc_id": "R0010", "pred": "moc:hasConclusion", "subj": "st-0006", "obj": "ccl-0005"}
+{"doc_id": "R0010", "pred": "moc:hasAssumption", "subj": "st-0007", "obj": "asm-0003"}
+{"doc_id": "R0010", "pred": "moc:hasConclusion", "subj": "st-0007", "obj": "ccl-0006"}
+{"doc_id": "R0010", "pred": "moc:hasAssumption", "subj": "st-0008", "obj": "asm-0004"}
+{"doc_id": "R0010", "pred": "moc:hasConclusion", "subj": "st-0008", "obj": "ccl-0007"}
