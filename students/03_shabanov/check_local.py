@@ -54,6 +54,10 @@ def main() -> None:
         "Гипотеза 1. Всякое рефлексивное пространство обладает свойством Радона — Никодима.",
         "Conjecture 2. The norm is smooth.",
         "Следствие 2.2. Это следствие из теоремы 2.1.",
+        "Corollary 9. This statement is of Theorem 2.1.",
+        "Теорема 6. Пусть A конечно.",
+        "Доказательство. Очевидно из определения.",
+        "Следствие 6.1. Множество A ограничено.",
         "Теорема 5. Она обобщает теорему 2.1.",
         "Лемма 2. Этот результат является частным случаем теоремы 5.",
         "Вопрос 3. Верно ли это для бесконечных графов?",
@@ -87,6 +91,9 @@ def main() -> None:
     assert by_num[("moc:Theorem", "A")].number == "A"
     links = {(rel.subj, rel.pred, rel.obj) for rel in facts.relations}
     assert (theorem.id, "moc:hasConsequence", by_num[("moc:Corollary", "2.2")].id) in links
+    assert (theorem.id, "moc:hasConsequence", by_num[("moc:Corollary", "9")].id) in links
+    theorem6 = by_num[("moc:Theorem", "6")]
+    assert (theorem6.id, "moc:hasConsequence", by_num[("moc:Corollary", "6.1")].id) in links
     assert (by_num[("moc:Theorem", "5")].id, "moc:generalizes", theorem.id) in links
     assert (by_num[("moc:Lemma", "2")].id, "moc:specializes", by_num[("moc:Theorem", "5")].id) in links
     fuzzy = by_num[("moc:Theorem", "3")]

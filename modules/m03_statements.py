@@ -4,9 +4,11 @@
 * rules — заголовки в начале и внутри абзаца, отсев ссылок («implies», «показывает»,
   «следует», «сообщения»), продолжение через курсив, строчную букву и выключную формулу,
   гипотезы и открытые проблемы, части формулировки и явные связи между утверждениями;
-* model — то же и zero-shot поиск утверждений без заголовка моделью
+* model — то же, плюс классификатор продолжения из m03_clf.joblib
+  (курсив, строчная буква, расстояние; эмбеддинг e5, если файл обучен в режиме e5)
+  и zero-shot поиск утверждений без заголовка моделью
   MoritzLaurer/mDeBERTa-v3-base-mnli-xnli из общего кэша mathkg.models.
-  Если модель не загрузилась, ступень совпадает с rules.
+  Если файла или весов нет, эта часть ступени совпадает с rules.
 
 Разбор формулировки языковой моделью — отдельный инструмент split_statement, не этот прогон.
 """
@@ -22,6 +24,9 @@ from mathkg.registry import tool
 LEVEL = os.environ.get("MATHKG_M03", "rules")
 ZS_MODEL = "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
 ZS_THRESHOLD = float(os.environ.get("MATHKG_M03_THR", "0.8"))
+CONT_THRESHOLD = float(os.environ.get("MATHKG_M03_CONT", "0.55"))
+CLF_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "m03_clf.joblib")
+E5_NAME = "intfloat/multilingual-e5-base"
 
 CLASS = {
     "теорема": "moc:Theorem", "theorem": "moc:Theorem",
@@ -65,9 +70,19 @@ CUE = re.compile(
     re.I,
 )
 FROM = re.compile(
-    r"из\s+(теоремы|леммы|предложения|theorem|lemma|proposition)\s+(\d+(?:\.\d+)*|[A-Z])",
+    r"(?:из|of)\s+(теоремы|леммы|предложения|theorem|lemma|proposition)\s+(\d+(?:\.\d+)*|[A-Z])",
     re.I,
 )
+LINK_TARGET = re.compile(
+    r"(theorem|thm|lemma|lem|proposition|prop|corollary|cor)\.([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)",
+    re.I,
+)
+LINK_CLASS = {
+    "theorem": "moc:Theorem", "thm": "moc:Theorem",
+    "lemma": "moc:Lemma", "lem": "moc:Lemma",
+    "proposition": "moc:Proposition", "prop": "moc:Proposition",
+    "corollary": "moc:Corollary", "cor": "moc:Corollary",
+}
 GENERAL = re.compile(r"обобщает\s+теорему\s+(\d+(?:\.\d+)*|[A-Z])|generalizes\s+theorem\s+(\d+(?:\.\d+)*|[A-Z])", re.I)
 SPECIAL = re.compile(
     r"частн\w+\s+случа\w+\s+теоремы\s+(\d+(?:\.\d+)*|[A-Z])|special\s+case\s+of\s+theorem\s+(\d+(?:\.\d+)*|[A-Z])",
@@ -150,7 +165,49 @@ def _formula_para(doc: Doc, start: int, end: int) -> bool:
     return any(formula.start < end and start < formula.end for formula in doc.formulas)
 
 
-def _continues(doc: Doc, previous: str, start: int, end: int) -> bool:
+_clf_pack = None
+
+
+def _continuation_pack():
+    """Классификатор продолжения: m03_clf.joblib. Нет файла — остаются правила."""
+    global _clf_pack
+    if _clf_pack is None and os.path.exists(CLF_PATH):
+        import joblib
+        _clf_pack = joblib.load(CLF_PATH)
+    return _clf_pack
+
+
+def _model_continues(doc: Doc, start: int, end: int, distance: int) -> bool | None:
+    """Сомнительный абзац проверяет логистическая регрессия. None — модели нет, решает правило."""
+    if LEVEL != "model":
+        return None
+    pack = _continuation_pack()
+    if not pack:
+        return None
+    text = " ".join(doc.text[start:end].split())[:400]
+    if not text:
+        return None
+    base = [
+        italic_share(doc, start, end),
+        1.0 if text[0].islower() else 0.0,
+        float(distance),
+    ]
+    try:
+        import numpy as np
+        row = np.asarray(base, dtype=float)
+        if pack.get("mode") == "e5":
+            from mathkg.models import get_sentence_model
+            vector = get_sentence_model(E5_NAME).encode(
+                "passage: " + text, normalize_embeddings=True, show_progress_bar=False,
+            )
+            row = np.concatenate([row, np.asarray(vector, dtype=float)])
+        prob = float(pack["clf"].predict_proba(row.reshape(1, -1))[0, 1])
+    except Exception:
+        return None
+    return prob >= CONT_THRESHOLD
+
+
+def _continues(doc: Doc, previous: str, start: int, end: int, distance: int = 1) -> bool:
     text = doc.text[start:end].strip()
     if not text or HEAD.match(text) or text.lower().startswith(("доказательство", "proof")) or PROOF.match(text):
         return False
@@ -162,6 +219,9 @@ def _continues(doc: Doc, previous: str, start: int, end: int) -> bool:
         return True
     if text[0].islower() or re.match(r"(?:то|тогда|then|therefore|где|при этом)\b", text, re.I):
         return True
+    decided = _model_continues(doc, start, end, distance)
+    if decided is not None:
+        return decided
     return not previous.endswith((".", "!", "?"))
 
 
@@ -176,7 +236,7 @@ def _body_end(doc: Doc, header_end: int, next_start: int | None) -> int:
     extra = 0
     while extra < 4 and index + 1 < len(doc.paragraphs):
         nxt = doc.paragraphs[index + 1]
-        if nxt.start >= limit or not _continues(doc, previous, nxt.start, min(nxt.end, limit)):
+        if nxt.start >= limit or not _continues(doc, previous, nxt.start, min(nxt.end, limit), extra + 1):
             break
         end = min(nxt.end, limit)
         previous = doc.text[header_end:end].rstrip()
@@ -274,6 +334,38 @@ def _headerless(doc: Doc, facts: Facts, covered: list[tuple[int, int]]) -> None:
             added += 1
 
 
+def _confirm_by_links(doc: Doc, statements: list[Fragment]) -> None:
+    """Гиперссылка PDF theorem.2.1 на той же странице подтверждает найденный блок."""
+    for link in doc.links:
+        if not link.target_page:
+            continue
+        match = LINK_TARGET.search(link.target or "")
+        if not match:
+            continue
+        cls = LINK_CLASS[match.group(1).lower()]
+        number = match.group(2)
+        for fragment in statements:
+            if fragment.cls == cls and fragment.number == number and fragment.page == link.target_page:
+                fragment.confidence = max(fragment.confidence, 0.95)
+
+
+def _after_proof(doc: Doc, facts: Facts, statements: list[Fragment]) -> None:
+    """Следствие сразу после доказательства предыдущей теоремы — её следствие."""
+    linked = {(rel.subj, rel.obj) for rel in facts.relations if rel.pred == "moc:hasConsequence"}
+    ordered = sorted(statements, key=lambda fragment: fragment.start)
+    for previous, current in zip(ordered, ordered[1:]):
+        if current.cls != "moc:Corollary":
+            continue
+        if previous.cls not in {"moc:Theorem", "moc:Lemma", "moc:Proposition"}:
+            continue
+        if (previous.id, current.id) in linked:
+            continue
+        gap = doc.text[previous.end:current.start].lstrip()
+        proof = PROOF.search(gap)
+        if proof and proof.start() < 120:
+            facts.add(previous.id, "moc:hasConsequence", current.id, method="rule", confidence=0.75)
+
+
 def _link_statements(doc: Doc, facts: Facts) -> None:
     by_key = {(fragment.cls, fragment.number): fragment for fragment in facts.fragments if fragment.number}
     for fragment in list(facts.fragments):
@@ -344,6 +436,7 @@ def extract_statements(doc: Doc, ctx: Context) -> Facts:
             id="st", cls=CLASS[word], start=match.start(), end=end, number=number, label=label,
             page=doc.page_of(match.start()), method="rule", confidence=0.9 if bold else 0.75,
         ))
+    _confirm_by_links(doc, statements)
     covered = [(fragment.start, fragment.end) for fragment in statements]
     _headerless(doc, facts, covered)
     statements = [fragment for fragment in facts.fragments if fragment.cls in set(CLASS.values())]
@@ -375,4 +468,5 @@ def extract_statements(doc: Doc, ctx: Context) -> Facts:
     for subj, pred, part in pending:
         facts.add(subj, pred, part.id, method="rule", confidence=0.8)
     _link_statements(doc, facts)
+    _after_proof(doc, facts, statements)
     return facts
