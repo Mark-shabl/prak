@@ -73,13 +73,31 @@ def _split_formulation():
     return sys.modules[name].split_formulation
 
 
+def _quotes(value, source: str) -> list[str]:
+    """Цитата годится, только если это целая подстрока текста, а не набор букв."""
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        return []
+    kept = []
+    for item in value:
+        if not isinstance(item, str):
+            continue
+        quote = " ".join(item.split())
+        if len(quote) >= 12 and quote in " ".join(source.split()):
+            kept.append(quote)
+    return kept
+
+
 def _verified(payload: dict, source: str) -> dict:
-    assumptions = [item for item in payload.get("assumptions") or [] if isinstance(item, str) and item in source]
-    conditions = [item for item in payload.get("conditions") or [] if isinstance(item, str) and item in source]
     conclusion = payload.get("conclusion") or ""
-    if not isinstance(conclusion, str) or conclusion not in source:
-        conclusion = ""
-    return {"assumptions": assumptions, "conditions": conditions, "conclusion": conclusion, "method": "llm"}
+    conclusions = _quotes(conclusion, source)
+    return {
+        "assumptions": _quotes(payload.get("assumptions"), source),
+        "conditions": _quotes(payload.get("conditions"), source),
+        "conclusion": conclusions[0] if conclusions else "",
+        "method": "llm",
+    }
 
 
 @query_tool(name="split_statement", author="Шабанов М. Д.")

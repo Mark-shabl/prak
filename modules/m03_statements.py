@@ -177,6 +177,31 @@ def _continuation_pack():
     return _clf_pack
 
 
+_e5 = None
+
+
+def encode_e5(texts: list[str]):
+    """Вектор e5 через transformers: sentence-transformers на этой машине падает при импорте."""
+    global _e5
+    import torch
+    if _e5 is None:
+        from transformers import AutoModel, AutoTokenizer
+        tokenizer = AutoTokenizer.from_pretrained(E5_NAME)
+        model = AutoModel.from_pretrained(E5_NAME)
+        model.eval()
+        _e5 = (tokenizer, model)
+    tokenizer, model = _e5
+    batch = tokenizer(["passage: " + text for text in texts], padding=True, truncation=True,
+                      max_length=256, return_tensors="pt")
+    with torch.no_grad():
+        hidden = model(**batch).last_hidden_state
+    mask = batch["attention_mask"].unsqueeze(-1)
+    summed = (hidden * mask).sum(1)
+    counts = mask.sum(1).clamp(min=1)
+    vectors = torch.nn.functional.normalize(summed / counts, p=2, dim=1)
+    return vectors.numpy()
+
+
 def _model_continues(doc: Doc, start: int, end: int, distance: int) -> bool | None:
     """Сомнительный абзац проверяет логистическая регрессия. None — модели нет, решает правило."""
     if LEVEL != "model":
@@ -196,11 +221,7 @@ def _model_continues(doc: Doc, start: int, end: int, distance: int) -> bool | No
         import numpy as np
         row = np.asarray(base, dtype=float)
         if pack.get("mode") == "e5":
-            from mathkg.models import get_sentence_model
-            vector = get_sentence_model(E5_NAME).encode(
-                "passage: " + text, normalize_embeddings=True, show_progress_bar=False,
-            )
-            row = np.concatenate([row, np.asarray(vector, dtype=float)])
+            row = np.concatenate([row, encode_e5([text])[0]])
         prob = float(pack["clf"].predict_proba(row.reshape(1, -1))[0, 1])
     except Exception:
         return None
